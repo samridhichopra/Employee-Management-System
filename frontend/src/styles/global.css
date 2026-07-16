@@ -1,0 +1,137 @@
+:root {
+  --color-bg: #0f1420;
+  --color-surface: #161d2e;
+  --color-surface-alt: #1e2740;
+  --color-border: #2a3450;
+  --color-primary: #4f7cff;
+  --color-primary-dark: #3a5fd9;
+  --color-accent: #23c9a7;
+  --color-danger: #ef5a6f;
+  --color-warning: #f2b84b;
+  --color-text: #eef1f8;
+  --color-text-dim: #9aa4bf;
+  --radius: 10px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.25);
+  --font-display: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+a { color: var(--color-primary); text-decoration: none; }
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px 32px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+@media (max-width: 900px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .grid-4 { grid-template-columns: 1fr; }
+  .main-content { padding: 16px; }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover { background: var(--color-primary-dark); }
+.btn-danger { background: var(--color-danger); color: #fff; }
+.btn-ghost { background: transparent; color: var(--color-text); border: 1px solid var(--color-border); }
+.btn-accent { background: var(--color-accent); color: #08201a; }
+
+.input, select.input, textarea.input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: 14px;
+}
+.input:focus { outline: 2px solid var(--color-primary); }
+
+.form-group { margin-bottom: 14px; }
+.form-label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--color-text-dim); }
+.form-error { color: var(--color-danger); font-size: 12px; margin-top: 4px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--color-border); font-size: 14px; }
+th { color: var(--color-text-dim); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+.badge { padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-active { background: rgba(35,201,167,0.15); color: var(--color-accent); }
+.badge-inactive { background: rgba(239,90,111,0.15); color: var(--color-danger); }
+.badge-admin { background: rgba(79,124,255,0.15); color: var(--color-primary); }
+.badge-user { background: rgba(154,164,191,0.15); color: var(--color-text-dim); }
+
+.stat-card { display: flex; flex-direction: column; gap: 6px; }
+.stat-value { font-size: 30px; font-weight: 700; }
+.stat-label { color: var(--color-text-dim); font-size: 13px; }
+
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+  display: flex; align-items: center; justify-content: center; z-index: 100;
+}
+.modal-box { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 24px; width: 380px; max-width: 90vw; }
+
+.spinner {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 3px solid var(--color-border); border-top-color: var(--color-primary);
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+.page-header h1 { margin: 0; font-size: 22px; }
+
+.toolbar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+
+.pagination { display: flex; gap: 6px; justify-content: flex-end; margin-top: 16px; }
+.pagination button { min-width: 34px; }
